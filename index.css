@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+    --canvas: #FAF8FF;
+    --surface: #FFFFFF;
+    --surface-subtle: #F3EEFF;
+    --border-hairline: rgba(109, 40, 217, 0.12);
+    --ink-primary: #1E1633;
+    --ink-secondary: #4C4266;
+    --ink-muted: #6E6487;
+  }
+
+  .dark {
+    --canvas: #0D0A14;
+    --surface: #151022;
+    --surface-subtle: #1D1630;
+    --border-hairline: rgba(196, 181, 253, 0.14);
+    --ink-primary: #F7F4FF;
+    --ink-secondary: #D4CCF0;
+    --ink-muted: #9E93C2;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Glassmorphism & gradient utilities strictly within Purple / Violet / Lavender / Cyan / Turquoise / White */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(124, 58, 237, 0.12);
+}
+
+.dark .glass-panel {
+  background: rgba(21, 16, 34, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+}
+
+.ev-gradient-accent {
+  background: linear-gradient(135deg, #6D28D9 0%, #7C3AED 50%, #06B6D4 100%);
+}
+
+.ev-gradient-soft {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.08) 0%, rgba(6, 182, 212, 0.08) 100%);
+}
+
+.dark .ev-gradient-soft {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.14) 0%, rgba(34, 211, 238, 0.10) 100%);
+}
+
+.ev-text-gradient {
+  background: linear-gradient(135deg, #6D28D9 0%, #0891B2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .ev-text-gradient {
+  background: linear-gradient(135deg, #C4B5FD 0%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.24);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.28);
+}
+
+/* Print stylesheet for revision notes & cheat sheets */
+@media print {
+  header, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #1E1633 !important;
+  }
+  .print-only-clean {
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
